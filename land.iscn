@@ -1,6 +1,7 @@
-[s3_scene load_steps=7 format=3 uid="uid://bifkuwhww65hq"]
+[s3_scene load_steps=9 format=3 uid="uid://bifkuwhww65hq"]
 
 [ext_resource type="PackedScene" uid="uid://dahd3dyewg14t" path="res://player.iscn" id="1_37hah"]
+[ext_resource type="Shader" uid="uid://co0t0vm6mqd8p" path="res://land.s3shader" id="1_88oet"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jsi47"]
 sky_horizon_color = Color(0.561499, 0.606499, 0.720499, 1)
@@ -17,6 +18,10 @@ glow_enabled = true
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_37hah"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2yg8i"]
+render_priority = 0
+shader = ExtResource("1_88oet")
+
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_88oet"]
 points = PackedVector3Array(-1, 0, -1, -1, 0, 1, 1, 0, -1, 1, 0, 1)
 
@@ -31,7 +36,9 @@ shadow_enabled = true
 environment = SubResource("Environment_88oet")
 
 [node name="MeshRender" type="MeshRender" parent="."]
+layers = 1048575
 mesh = SubResource("PlaneMesh_37hah")
+surface_material_override/0 = SubResource("ShaderMaterial_2yg8i")
 
 [node name="StaticBulk" type="StaticBulk" parent="MeshRender"]
 
@@ -39,4 +46,4 @@ mesh = SubResource("PlaneMesh_37hah")
 shape = SubResource("ConvexPolygonShape3D_88oet")
 
 [node name="CharacterBulk" parent="." instance=ExtResource("1_37hah")]
-transform = Transform3D(0.1, 0, 0, 0, 5, 0, 0, 0, 0.1, -0.084, 0.057, 0.063)
+transform = Transform3D(0.1, 0, 0, 0, 5, 0, 0, 0, 0.1, -0.008, 0.057, 0.063)
