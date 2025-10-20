@@ -1,0 +1,90 @@
+extends SpringArm
+
+
+## 当节点第一次进入场景树时被调用
+#func iStart() -> void:
+	#set_update(true)
+	#set_on_input(true)
+	#pass # Replace with function body.
+#
+#
+## 每一帧被调用. 'delta' 是自上一帧以来经过的时间.
+#func Update(delta: float) -> void:
+	#pass
+@export var min_limit_x: float = -0.8
+@export var max_limit_x: float = -0.2
+@export var horizontal_acceleration: float = 2
+@export var vertical_acceleration: float = 1
+@export var mouse_acceleration: float = 0.005
+
+# 视角切换相关参数
+@export var third_person_distance: float = 5.0  # 第三人称距离
+@export var first_person_distance: float = 0.2  # 第一人称距离（调高视角）
+@export var first_person_height_offset: float = 0.5  # 第一人称额外高度偏移
+@export var view_transition_speed: float = 10.0  # 视角切换速度
+
+# 第一人称视角限制（更大的上下转动范围）
+@export var first_person_min_limit_x: float = -1.4  # 向上看的最大角度（约-80度）
+@export var first_person_max_limit_x: float = 1.4   # 向下看的最大角度（约80度）
+
+var is_first_person: bool = false  # 当前是否为第一人称视角
+var target_spring_length: float = 5.0  # 目标弹簧臂长度
+var original_position: Vector3  # 原始位置
+
+func iStart() -> void:
+	set_update(true)
+	set_on_input(true)
+	target_spring_length = third_person_distance
+	spring_length = third_person_distance
+	original_position = position
+	# 捕获鼠标用于视角控制
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func Update(delta: float) -> void:
+	# 平滑过渡弹簧臂长度
+	spring_length = lerp(spring_length, target_spring_length, delta * view_transition_speed)
+	# lerp()：线性插值，用来平滑过渡第三人称和第一人称视角之间的距离。
+
+
+func OnInput(event: InputEvent) -> void:
+	# 鼠标移动控制视角
+	if event is InputEventMouseMotion:
+		var mouse_dir_accelerated = event.relative * mouse_acceleration
+		rotate_from_vector(mouse_dir_accelerated)
+
+	# 按 V 键切换第一人称/第三人称视角
+	if event.is_action_pressed("toggle_view"):
+		toggle_view_mode()
+
+	# 按 ESC 键退出游戏
+	if Input.is_action_just_pressed("ui_cancel"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		get_tree().quit()
+
+func toggle_view_mode() -> void:
+	is_first_person = not is_first_person
+
+	if is_first_person:
+		target_spring_length = first_person_distance
+		# 调高第一人称视角位置
+		position = original_position + Vector3(0, first_person_height_offset, 0)
+	else:
+		target_spring_length = third_person_distance
+		# 恢复第三人称视角位置
+		position = original_position
+
+	# 通知玩家切换视角（用于隐藏/显示模型）
+	var player = get_parent()
+	if player and player.has_method("set_first_person_view"):
+		player.set_first_person_view(is_first_person)
+
+func rotate_from_vector(v: Vector2):
+	if v.length() == 0 : return
+	rotation.y -= v.x
+	rotation.x -= v.y
+
+	# 根据视角模式使用不同的上下旋转限制
+	if is_first_person:
+		rotation.x = clamp(rotation.x, first_person_min_limit_x, first_person_max_limit_x)
+	else:
+		rotation.x = clamp(rotation.x, min_limit_x, max_limit_x)

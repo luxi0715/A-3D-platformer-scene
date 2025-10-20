@@ -1,0 +1,9 @@
+[s3_scene load_steps=2 format=3 uid="uid://cn2crtwcngru5"]
+
+[ext_resource type="Script" uid="uid://mwtxolmulmpp" path="res://scene/camera_controller.s3" id="1_lkooj"]
+
+[node name="CameraController" type="SpringArm"]
+spring_length = 5.0
+script = ExtResource("1_lkooj")
+
+[node name="Camera" type="Camera" parent="."]

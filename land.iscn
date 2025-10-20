@@ -1,0 +1,42 @@
+[s3_scene load_steps=7 format=3 uid="uid://bifkuwhww65hq"]
+
+[ext_resource type="PackedScene" uid="uid://dahd3dyewg14t" path="res://player.iscn" id="1_37hah"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jsi47"]
+sky_horizon_color = Color(0.561499, 0.606499, 0.720499, 1)
+ground_horizon_color = Color(0.561499, 0.606499, 0.720499, 1)
+
+[sub_resource type="Sky" id="Sky_37hah"]
+sky_material = SubResource("ProceduralSkyMaterial_jsi47")
+
+[sub_resource type="Environment" id="Environment_88oet"]
+background_mode = 2
+sky = SubResource("Sky_37hah")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_37hah"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_88oet"]
+points = PackedVector3Array(-1, 0, -1, -1, 0, 1, 1, 0, -1, 1, 0, 1)
+
+[node name="LAND" type="Item3D"]
+transform = Transform3D(50, 0, 0, 0, 1, 0, 0, 0, 50, 0, 0.085, 0)
+
+[node name="DirectionalLight" type="DirectionalLight" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_88oet")
+
+[node name="MeshRender" type="MeshRender" parent="."]
+mesh = SubResource("PlaneMesh_37hah")
+
+[node name="StaticBulk" type="StaticBulk" parent="MeshRender"]
+
+[node name="ColliderShape" type="ColliderShape" parent="MeshRender/StaticBulk"]
+shape = SubResource("ConvexPolygonShape3D_88oet")
+
+[node name="CharacterBulk" parent="." instance=ExtResource("1_37hah")]
+transform = Transform3D(0.1, 0, 0, 0, 5, 0, 0, 0, 0.1, -0.084, 0.057, 0.063)

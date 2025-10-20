@@ -1,0 +1,14 @@
+class_name Character
+extends CharacterBulk
+
+
+# 当节点第一次进入场景树时被调用
+func iStart() -> void:
+	set_update(true)
+	set_on_input(true)
+	pass # Replace with function body.
+
+
+# 每一帧被调用. 'delta' 是自上一帧以来经过的时间.
+func Update(delta: float) -> void:
+	pass
