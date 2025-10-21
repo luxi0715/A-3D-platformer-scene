@@ -1,10 +1,11 @@
 ea4bc82a6ad023ab7ee23ee620429895
-::res://::1760924030
+::res://::1761035195
 character.s3::S3Script/S3Script::94355015493586805::1760690634::0::1::::Character<>CharacterBulk<><>0<>0<><>::
 icon.svg::CompressedTexture2D/CompressedTexture2D::6429363277875216321::1760688673::1760688684::1::::<><><>0<>0<>a45f0f241bed997533be3a874ad7b4fa<>res://.i3d/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
-land.iscn::PackedScene::2958897374730987726::1760696016::0::1::::<><><>0<>0<><>::uid://dahd3dyewg14t::::res://player.iscn
-player.iscn::PackedScene::7173945043422122469::1760696003::0::1::::<><><>0<>0<><>::uid://b81l8p4ehky8e::::res://player.s3
-player.s3::S3Script/S3Script::4757053996314114758::1760690650::0::1::::<>Character<><>0<>0<><>::
+land.iscn::PackedScene/PackedScene::2958897374730987726::1761034482::0::1::::<><><>0<>0<><>::uid://dahd3dyewg14t::::res://player.iscn<>uid://co0t0vm6mqd8p::::res://land.s3shader
+land.s3shader::Shader::5808294012833508765::1761035157::0::1::::<><><>0<>0<><>::
+player.iscn::PackedScene/PackedScene::7173945043422122469::1761034482::0::1::::<><><>0<>0<><>::uid://b81l8p4ehky8e::::res://player.s3<>uid://cn2crtwcngru5::::res://scene/camera_controller.iscn<>uid://c7y5a7vqyi3mg::::res://resources/Sounds/land.ogg<>uid://cf1ce4d03mll8::::res://resources/Sounds/run.ogg<>uid://c3ewvq3rqpwcy::::res://resources/Sounds/jump.ogg
+player.s3::S3Script/S3Script::4757053996314114758::1761034282::0::1::::<>Character<><>0<>0<><>::
 ::res://DawnCache/::1760688679
 ::res://GPUCache/::1760688679
 ::res://resources/::1760690450
@@ -28,6 +29,6 @@ run.ogg::AudioStreamOggVorbis/AudioStreamOggVorbis::5177589513328425923::1746807
 ::res://resources/Vfx/::1760690452
 base_smoke.s3shader::Shader/Shader::7910551494894348809::1758526409::0::1::::<><><>0<>0<><>::
 dust_mat.ires::ShaderMaterial/ShaderMaterial::372820772305145059::1758526409::0::1::::<><><>0<>0<><>::uid://8q83aqwnx01q::::res://PlayerCharacter/Vfx/base_smoke.s3shader
-::res://scene/::1760695615
-camera_controller.iscn::PackedScene::5741187358560002506::1760695615::0::1::::<><><>0<>0<><>::uid://mwtxolmulmpp::::res://scene/camera_controller.s3
-camera_controller.s3::S3Script::888877883260228245::1760695615::0::1::::<>SpringArm<><>0<>0<><>::
+::res://scene/::1761034482
+camera_controller.iscn::PackedScene/PackedScene::5741187358560002506::1761034482::0::1::::<><><>0<>0<><>::uid://mwtxolmulmpp::::res://scene/camera_controller.s3
+camera_controller.s3::S3Script/S3Script::888877883260228245::1760695615::0::1::::<>SpringArm<><>0<>0<><>::

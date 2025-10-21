@@ -1,5 +1,6 @@
-res://land.iscn
+res://scene/camera_controller.iscn
 res://land.s3shader
 res://player.iscn
-res://scene/camera_controller.iscn
 res://player.s3
+res://land.iscn
+res://NewScript.cs

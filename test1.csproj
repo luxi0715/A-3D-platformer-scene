@@ -1,0 +1,6 @@
+<Project Sdk="i3D.NET.Sdk/6.0.4-rc">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+  </PropertyGroup>
+</Project>
