@@ -1,0 +1,44 @@
+[s3_scene load_steps=9 format=3 uid="uid://cwairg5qiheys"]
+
+[ext_resource type="Texture2D" uid="uid://b0ca8bn3twyr3" path="res://textures/grid/TemplateGrid_albedo.png" id="1_qw2ej"]
+[ext_resource type="Texture2D" uid="uid://buljify4aiv5f" path="res://textures/grid/TemplateGrid_normal.png" id="2_dbiyl"]
+[ext_resource type="Texture2D" uid="uid://do0gpq4cbsw1x" path="res://textures/grid/TemplateGrid_orm.png" id="3_wlw15"]
+[ext_resource type="PackedScene" uid="uid://cacb52nla6f7y" path="res://scenes/item_3d.iscn" id="4_unjy6"]
+[ext_resource type="PackedScene" uid="uid://bkom52r1vwqul" path="res://firefiles.iscn" id="5_dbiyl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2wjte"]
+albedo_color = Color(0.211765, 0.211765, 0.211765, 1)
+albedo_texture = ExtResource("1_qw2ej")
+metallic = 0.3
+metallic_specular = 0.3
+metallic_texture = ExtResource("3_wlw15")
+metallic_texture_channel = 1
+roughness = 0.7
+roughness_texture = ExtResource("3_wlw15")
+roughness_texture_channel = 1
+emission_texture = ExtResource("2_dbiyl")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_axqdq"]
+size = Vector2(20, 20)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_b01y1"]
+points = PackedVector3Array(1.01587, 0.015873, 1.01587, -1.01587, -0.015873, -1.01587, -1.01587, 0.015873, -1.01587, 1.01587, -0.015873, -1.01587, -1.01587, -0.015873, 1.01587, -1.01587, 0.015873, 1.01587, 1.01587, 0.015873, -1.01587, 1.01587, -0.015873, 1.01587)
+
+[node name="Item3D" type="Item3D"]
+
+[node name="MeshRender" type="MeshRender" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004, 0, 0.021)
+layers = 1048575
+material_override = SubResource("StandardMaterial3D_2wjte")
+mesh = SubResource("PlaneMesh_axqdq")
+
+[node name="StaticBulk" type="StaticBulk" parent="MeshRender"]
+
+[node name="ColliderShape" type="ColliderShape" parent="MeshRender/StaticBulk"]
+shape = SubResource("ConvexPolygonShape3D_b01y1")
+
+[node name="Item3D" parent="." instance=ExtResource("4_unjy6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016, -0.012, 1.214)
+
+[node name="Firefiles" parent="." instance=ExtResource("5_dbiyl")]
+transform = Transform3D(-0.481571, 0, -0.439823, 0, 0.732, 0, 0.39839, 0, -0.531654, 1.916, 0.321524, -2.085)

@@ -1,6 +1,7 @@
-res://scene/camera_controller.iscn
+res://firefiles.iscn
 res://land.s3shader
-res://player.iscn
-res://player.s3
-res://land.iscn
-res://NewScript.cs
+res://scenes/Pillars.s3shader
+res://teleport.s3shader
+res://scenes/Teleport.s3shader
+res://scenes/item_3d.iscn
+res://item_3d.iscn

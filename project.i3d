@@ -17,7 +17,7 @@ config_version=5
 
 config/name="test1"
 run/main_scene="uid://bifkuwhww65hq"
-config/features=PackedStringArray("6.0", "Forward Plus")
+config/features=PackedStringArray("6.0", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
 [dotnet]
